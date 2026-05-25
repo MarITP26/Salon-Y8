@@ -10,6 +10,7 @@ import { OctreeHelper } from 'three/addons/helpers/OctreeHelper.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 
 import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
 
 const scene = new THREE.Scene();
 
@@ -43,6 +44,7 @@ scene.fog = new THREE.Fog( 0x88ccee, 0, 50 );
 			const container = document.getElementById( 'container' );
 
 			const renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer.xr.enabled = true;
 			renderer.setPixelRatio( window.devicePixelRatio );
 			renderer.setSize( window.innerWidth, window.innerHeight );
 			renderer.setAnimationLoop( animate );
@@ -50,6 +52,8 @@ scene.fog = new THREE.Fog( 0x88ccee, 0, 50 );
 			renderer.shadowMap.type = THREE.VSMShadowMap;
 			renderer.toneMapping = THREE.ACESFilmicToneMapping;
 			container.appendChild( renderer.domElement );
+
+			document.body.appendChild( VRButton.createButton( renderer ) );
 
 			const stats = new Stats();
 			stats.domElement.style.position = 'absolute';
